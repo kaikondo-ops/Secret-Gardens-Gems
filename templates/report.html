@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ report_title }} | Secret Gardens & Gems</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            color: #d6e5dc;
+            margin-top: 4px;
+        }
+
+        .portal-badge {
+            background-color: #fff0d2;
+            color: #1c503e;
+            padding: 9px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .signout {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 10px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+
+        main {
+            width: 88%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Report Navigation */
+
+        .report-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .report-link {
+            color: #1c503e;
+            background-color: white;
+            border: 1px solid #1c503e;
+            padding: 10px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .report-link:hover {
+            background-color: #e7f1ea;
+        }
+
+        .report-link.active {
+            background-color: #1c503e;
+            color: white;
+        }
+
+        /* Report Container */
+
+        .report-card {
+            background-color: white;
+            border: 1px solid #e2ded6;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .report-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .report-header h2 {
+            color: #1c503e;
+            font-size: 23px;
+        }
+
+        .record-count {
+            display: inline-block;
+            background-color: #dff2e5;
+            color: #1c503e;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .print-button {
+            color: #1c503e;
+            background-color: white;
+            border: 1px solid #1c503e;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .print-button:hover {
+            background-color: #e7f1ea;
+        }
+
+        /* Report Table */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #1c503e;
+            color: white;
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f7faf7;
+        }
+
+        tbody tr:hover {
+            background-color: #edf5ee;
+        }
+
+        .empty-message {
+            padding: 30px;
+            text-align: center;
+            color: #777;
+        }
+
+        .report-info {
+            color: #777;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: #1c503e;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .back-button:hover {
+            background-color: #357457;
+        }
+
+        .error {
+            background-color: #fce1e1;
+            color: darkred;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+            margin-top: 40px;
+            border-top: 1px solid #e2ded6;
+            font-size: 13px;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 650px) {
+
+            main {
+                width: 94%;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .report-card {
+                padding: 15px;
+            }
+
+        }
+
+        /* Printable Reports */
+
+        @media print {
+
+            header,
+            .report-navigation,
+            .print-button,
+            .back-button,
+            footer {
+                display: none;
+            }
+
+            body {
+                background-color: white;
+            }
+
+            main {
+                width: 100%;
+                margin: 0;
+            }
+
+            .report-card {
+                border: none;
+                padding: 0;
+            }
+
+            .table-container {
+                overflow: visible;
+            }
+
+            th {
+                background-color: #eeeeee;
+                color: black;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">🌺</div>
+
+        <div>
+            <h2>Secret Gardens &amp; Gems</h2>
+            <p>at The Royal Hawaiian · Waikīkī</p>
+        </div>
+
+    </div>
+
+    <span class="portal-badge">
+        Manager Portal
+    </span>
+
+    <nav>
+        <a href="/manager">Overview</a>
+        <a href="/reports/daily-sales" class="active">Reports</a>
+        <a href="/marketing">Marketing</a>
+        <a href="/manager#inventory">Products &amp; Suppliers</a>
+        <a href="/employee">Staff View</a>
+    </nav>
+
+    <div class="account">
+
+        <span>{{ username }} · Manager</span>
+
+        <a href="/logout" class="signout">
+            Sign out
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <h1>{{ report_title }}</h1>
+
+    <p class="subtitle">
+        {{ description }}
+    </p>
+
+
+    <!-- Report Navigation -->
+
+    <div class="report-navigation">
+
+        {% for name, report in reports.items() %}
+
+            <a href="{{ url_for('reports_page', report_name=name) }}"
+               class="report-link {% if name == report_name %}active{% endif %}">
+
+                {{ report.label }}
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- Report Results -->
+
+    <section class="report-card">
+
+        <div class="report-header">
+
+            <div>
+
+                <h2>{{ report_title }}</h2>
+
+                {% if not error %}
+
+                    <span class="record-count">
+                        {{ rows|length }} records
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <button class="print-button"
+                    onclick="window.print()">
+
+                Print report
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        {% for column in columns %}
+
+                            <th>
+                                {{ column.replace('_', ' ') }}
+                            </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for row in rows %}
+
+                        <tr>
+
+                            {% for column in columns %}
+
+                                <td>
+
+                                    {% if row[column] is none %}
+
+                                        —
+
+                                    {% else %}
+
+                                        {{ row[column] }}
+
+                                    {% endif %}
+
+                                </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="{{ columns|length or 1 }}"
+                                class="empty-message">
+
+                                {% if error %}
+                                    Unable to retrieve report.
+                                {% else %}
+                                    No records found for this report.
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="report-info">
+
+            <p>Generated: {{ generated_date }}</p>
+
+            <p>Database source: {{ source }}</p>
+
+            <p>
+                This report displays information retrieved
+                directly from the Secret Gardens &amp; Gems database.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <a href="/manager" class="back-button">
+
+        ← Back to Manager Dashboard
+
+    </a>
+
+</main>
+
+
+<footer>
+
+    Secret Gardens &amp; Gems ·
+    The Royal Hawaiian · Waikīkī, Hawaiʻi
+
+</footer>
+
+</body>
+</html>

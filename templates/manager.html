@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Portal | Secret Gardens & Gems</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #fcf6ed;
+        color: #222;
+    }
+
+    /* Navigation Bar */
+
+    header {
+        background-color: #1c503e;
+        color: white;
+        padding: 12px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background-color: #fff5e7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .brand h2 {
+        font-size: 21px;
+    }
+
+    .brand p {
+        font-size: 14px;
+        color: #d6e5dc;
+        margin-top: 4px;
+    }
+
+    .portal-badge {
+        background-color: #fff0d2;
+        color: #1c503e;
+        padding: 9px 15px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    nav {
+        display: flex;
+        gap: 5px;
+        flex: 1;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a.active {
+        background-color: #3b6b58;
+    }
+
+    .account {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .signout {
+        background-color: #f6c655;
+        color: #1c503e;
+        padding: 10px 18px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Main Content */
+
+    main {
+        width: 88%;
+        max-width: 1500px;
+        margin: 28px auto;
+    }
+
+    h1 {
+        color: #1c503e;
+        font-size: 34px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        color: #777;
+        margin-bottom: 20px;
+    }
+
+    /* Business Goal Cards */
+
+    .statistics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background-color: white;
+        border: 1px solid #e2ded6;
+        border-radius: 18px;
+        padding: 20px;
+        min-height: 140px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #666;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    .stat-value {
+        color: #1c503e;
+        font-size: 35px;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    .stat-description {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .positive {
+        color: #287649;
+        font-weight: bold;
+    }
+
+    /* Dashboard Layout */
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .panel {
+        background-color: white;
+        border: 1px solid #e2ded6;
+        border-radius: 18px;
+        padding: 22px;
+        min-width: 0;
+    }
+
+    .panel h2 {
+        color: #1c503e;
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    /* Weekly Sales Chart */
+
+    .week {
+        margin-bottom: 13px;
+    }
+
+    .week-label {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .bar {
+        display: flex;
+        gap: 3px;
+        height: 13px;
+        width: 100%;
+    }
+
+    .bar span {
+        border-radius: 10px;
+        height: 100%;
+    }
+
+    .walkin {
+        background-color: #31634f;
+    }
+
+    .phone {
+        background-color: #efc45e;
+    }
+
+    .online {
+        background-color: #d78164;
+    }
+
+    .concierge {
+        background-color: #8bb29f;
+    }
+
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .legend span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .legend-color {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+    }
+
+    /* Tables */
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    th {
+        text-align: left;
+        color: #666;
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 10px 8px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    td {
+        padding: 12px 8px;
+        border-bottom: 1px solid #ededed;
+    }
+
+    .number {
+        text-align: right;
+    }
+
+    .note {
+        font-size: 13px;
+        color: #777;
+        line-height: 1.5;
+        margin-top: 14px;
+    }
+
+    /* Promotion Badges */
+
+    .promo-badge {
+        display: inline-block;
+        background-color: #e7efe9;
+        color: #1c503e;
+        font-size: 11px;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 3px 8px;
+        margin-top: 4px;
+    }
+
+    .markdown {
+        background-color: #fce0df;
+        color: #a52626;
+    }
+
+    .email {
+        background-color: #dcecfb;
+        color: #175da1;
+    }
+
+    .flyer {
+        background-color: #eee0f8;
+        color: #7427a0;
+    }
+
+    /* Report Buttons */
+
+    .report-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .report-button {
+        display: block;
+        border: 1px solid #1c503e;
+        padding: 9px 14px;
+        border-radius: 25px;
+        color: #1c503e;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .report-button:hover {
+        background-color: #e7f1ea;
+    }
+
+    .primary-button {
+        display: inline-block;
+        background-color: #1c503e;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    .primary-button:hover {
+        background-color: #357457;
+    }
+
+    .error {
+        background-color: #fce1e1;
+        color: darkred;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    footer {
+        text-align: center;
+        color: #777;
+        font-size: 13px;
+        padding: 25px;
+        margin-top: 30px;
+        border-top: 1px solid #e2ded6;
+    }
+
+    @media (max-width: 1100px) {
+        .statistics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .bottom-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        main {
+            width: 94%;
+        }
+
+        .dashboard-grid,
+        .statistics {
+            grid-template-columns: 1fr;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        <div class="logo">🌺</div>
+
+        <div>
+            <h2>Secret Gardens &amp; Gems</h2>
+            <p>at The Royal Hawaiian · Waikīkī</p>
+        </div>
+    </div>
+
+    <span class="portal-badge">Manager Portal</span>
+
+    <nav>
+        <a href="/manager" class="active">Overview</a>
+        <a href="#reports">Reports</a>
+        <a href="/marketing">Marketing</a>
+        <a href="#inventory">Products &amp; Suppliers</a>
+        <a href="/employee">Staff View</a>
+    </nav>
+
+    <div class="account">
+        <span>{{ username }} · Manager</span>
+        <a href="/logout" class="signout">Sign out</a>
+    </div>
+
+</header>
+
+<main>
+
+    <h1>Good {{ greeting }}, Mr. {{ last_name }}</h1>
+
+    <p class="subtitle">
+        {{ today }} · month to date
+    </p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- Business Goals -->
+
+    <section class="statistics">
+
+        <div class="stat-card">
+            <p class="stat-label">
+                Revenue this month · Goal 1
+            </p>
+
+            <p class="stat-value">
+                ${{ "{:,.2f}".format(revenue) }}
+            </p>
+
+            <p class="stat-description">
+                Goal: increase sales by 10%
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-label">
+                Waste cost this month · Goal 2
+            </p>
+
+            <p class="stat-value">
+                ${{ "{:,.2f}".format(waste_total) }}
+            </p>
+
+            <p class="stat-description">
+                Goal: reduce waste cost by 25%
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-label">
+                Best sellers out of stock · Goal 3
+            </p>
+
+            <p class="stat-value">
+                {{ out_of_stock }}
+            </p>
+
+            <p class="stat-description">
+                {{ reorder_count }} products at reorder point
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-label">
+                Orders placed online or by concierge
+            </p>
+
+            <p class="stat-value">
+                {{ online_percentage }}%
+            </p>
+
+            <p class="stat-description">
+                {{ order_count }} orders this month
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Dashboard Reports -->
+
+    <section class="dashboard-grid">
+
+        <!-- Sales by Channel -->
+
+        <div class="panel">
+
+            <h2>Sales by channel (weekly)</h2>
+
+            {% for week in weekly_sales %}
+
+                <div class="week">
+
+                    <p class="week-label">
+                        Week of {{ week.label }} ·
+                        ${{ "{:,.2f}".format(week.total) }}
+                    </p>
+
+                    <div class="bar">
+
+                        <span class="walkin"
+                              style="width: {{ week.walkin }}%;">
+                        </span>
+
+                        <span class="phone"
+                              style="width: {{ week.phone }}%;">
+                        </span>
+
+                        <span class="online"
+                              style="width: {{ week.online }}%;">
+                        </span>
+
+                        <span class="concierge"
+                              style="width: {{ week.concierge }}%;">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+                <p class="note">No recent sales recorded.</p>
+            {% endfor %}
+
+            <div class="legend">
+
+                <span>
+                    <i class="legend-color walkin"></i>
+                    Walk-in
+                </span>
+
+                <span>
+                    <i class="legend-color phone"></i>
+                    Phone
+                </span>
+
+                <span>
+                    <i class="legend-color online"></i>
+                    Online
+                </span>
+
+                <span>
+                    <i class="legend-color concierge"></i>
+                    Concierge
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Waste Report -->
+
+        <div class="panel">
+
+            <h2>Waste by reason (30 days)</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Reason</th>
+                            <th class="number">Units</th>
+                            <th class="number">Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for waste in waste_report %}
+
+                        <tr>
+                            <td>{{ waste.Waste_Reason }}</td>
+
+                            <td class="number">
+                                {{ waste.Units }}
+                            </td>
+
+                            <td class="number">
+                                ${{ "%.2f"|format(waste.Cost) }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3">
+                                No recent waste recorded.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% if costly_item %}
+
+                <p class="note">
+                    Most costly item:
+                    <strong>{{ costly_item.Product_Name }}</strong>
+                    (${{ "%.2f"|format(costly_item.Cost) }}).
+                    Review purchasing quantities to reduce waste.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Promotion Results -->
+
+        <div class="panel" id="promotion-results">
+
+            <h2>Promotion results</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Promotion</th>
+                            <th class="number">Sent</th>
+                            <th class="number">Orders</th>
+                            <th class="number">Sales</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for promo in promotions %}
+
+                        <tr>
+
+                            <td>
+                                {{ promo.Promo_Name }}
+
+                                <span class="promo-badge {{ promo.Promo_Type|lower }}">
+                                    {{ promo.Promo_Type }}
+                                </span>
+                            </td>
+
+                            <td class="number">
+                                {{ promo.Sent }}
+                            </td>
+
+                            <td class="number">
+                                {{ promo.Orders }}
+                            </td>
+
+                            <td class="number">
+                                ${{ "%.2f"|format(promo.Sales) }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4">
+                                No promotions recorded.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="bottom-grid">
+
+        <!-- Inventory and Reordering -->
+
+        <div class="panel" id="inventory">
+
+            <h2>Purchase order recommendations</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>On Hand / Reorder Pt</th>
+                            <th>Cheapest Supplier</th>
+                            <th class="number">Order Qty</th>
+                            <th class="number">Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in reorder_products %}
+
+                        <tr>
+
+                            <td>{{ product.Product_Name }}</td>
+
+                            <td>
+                                {{ product.Qty_On_Hand }} /
+                                {{ product.Reorder_Point }}
+                            </td>
+
+                            <td>
+                                {{ product.Supplier_Name }}
+
+                                @ ${{ "%.2f"|format(product.Supplier_Price) }}
+                            </td>
+
+                            <td class="number">
+                                {{ product.Reorder_Qty }}
+                            </td>
+
+                            <td class="number">
+                                ${{ "%.2f"|format(product.Reorder_Cost) }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No supplier-linked products need reordering.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a href="/reports/inventory" class="primary-button">
+                Open inventory &amp; reorder report
+            </a>
+
+        </div>
+
+        <!-- Report Navigation -->
+
+        <div class="panel" id="reports">
+
+            <h2>Reports</h2>
+
+            <div class="report-buttons">
+
+                <a href="/reports/daily-sales" class="report-button">
+                    Daily sales
+                </a>
+
+                <a href="/reports/best-sellers" class="report-button">
+                    Best sellers
+                </a>
+
+                <a href="/reports/pickup-delivery" class="report-button">
+                    Pickup &amp; delivery
+                </a>
+
+                <a href="/reports/inventory" class="report-button">
+                    Inventory &amp; reorder
+                </a>
+
+                <a href="/reports/monthly-waste" class="report-button">
+                    Monthly waste
+                </a>
+
+                <a href="/reports/promotions" class="report-button">
+                    Promotion results
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Secret Gardens &amp; Gems · The Royal Hawaiian · Waikīkī, Hawaiʻi
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+        }
+
+        .brand p {
+            font-size: 13px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        .portal-badge {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 11px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .staff-name {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .signout {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 9px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        main {
+            width: 88%;
+            max-width: 1500px;
+            margin: 28px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            border: 1px solid #1c503e;
+            background-color: white;
+            color: #1c503e;
+            padding: 10px 17px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .button-green {
+            background-color: #1c503e;
+            color: white;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 18px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .panel h2 {
+            color: #1c503e;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .panel-heading h2 {
+            margin-bottom: 0;
+        }
+
+        .count-badge {
+            background-color: #d4f5df;
+            color: #166534;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 15px;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-transform: uppercase;
+            color: #777;
+            font-size: 12px;
+            text-align: left;
+            padding: 12px 7px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 15px 7px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        td small {
+            display: block;
+            color: #777;
+            margin-top: 3px;
+            line-height: 1.3;
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .status-ready {
+            background-color: #dce9ff;
+            color: #2458aa;
+        }
+
+        .status-paid {
+            background-color: #d4f5df;
+            color: #166534;
+        }
+
+        .status-open {
+            background-color: #fff0c2;
+            color: #795800;
+        }
+
+        .status-completed {
+            background-color: #ededed;
+            color: #555;
+        }
+
+        .status-expiring {
+            background-color: #fce1e1;
+            color: #a01d25;
+        }
+
+        .action-button {
+            background-color: #1c503e;
+            color: white;
+            border: 1px solid #1c503e;
+            border-radius: 25px;
+            padding: 9px 13px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .handoff-button {
+            background-color: white;
+            color: #1c503e;
+        }
+
+        .markdown-button {
+            background-color: #cb542e;
+            border-color: #cb542e;
+        }
+
+        .low-stock {
+            color: #a01d25;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .error {
+            background: #fce1e1;
+            color: #a01d25;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 1200px) {
+
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                flex-basis: 100%;
+                flex-wrap: wrap;
+                order: 3;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 950px) {
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Staff Navigation -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+
+        </div>
+
+        <span class="portal-badge">Staff Portal</span>
+
+        <nav>
+            <a href="/employee" class="active">Today</a>
+            <a href="/receive-shipment">Receive Shipment</a>
+            <a href="/waste">Waste Form</a>
+            <a href="/customers">Customers</a>
+            <a href="/order">New Order</a>
+        </nav>
+
+        <span class="staff-name">
+            {{ staff_name }} · {{ staff_role }}
+        </span>
+
+        <a href="/logout" class="signout">Sign out</a>
+
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+
+        <div class="page-heading">
+
+            <div>
+                <h1>Today · {{ today }}</h1>
+
+                <p class="subtitle">
+                    Orders due today, stock to sell first,
+                    and items to reorder.
+                </p>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="/order" class="button button-green">
+                    + New order
+                </a>
+
+                <a href="/customers" class="button">
+                    Customer lookup
+                </a>
+
+                <a href="/receive-shipment" class="button">
+                    Receive shipment
+                </a>
+
+                <a href="/waste" class="button">
+                    Waste form
+                </a>
+
+            </div>
+
+        </div>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <div class="dashboard">
+
+            <!-- Orders Due Today -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>Orders due today</h2>
+
+                    <span class="count-badge">
+                        {{ orders|length }} orders
+                    </span>
+
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Fulfillment</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                        <tr>
+
+                            <td>
+                                {{ order.Due_DateTime.strftime('%I:%M %p') }}
+                            </td>
+
+                            <td>{{ order.Order_ID }}</td>
+
+                            <td>
+                                {{ order.F_Name }} {{ order.L_Name }}
+
+                                <small>
+                                    {{ order.Order_Channel }}
+                                </small>
+                            </td>
+
+                            <td>{{ order.Items }}</td>
+
+                            <td>
+                                {{ order.Fulfillment }}
+
+                                {% if order.Delivery_Address %}
+                                    <small>
+                                        {{ order.Delivery_Address }}
+                                    </small>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if order.Order_Status == 'Ready' %}
+
+                                    <span class="status status-ready">
+                                        Ready
+                                    </span>
+
+                                {% elif order.Order_Status == 'Paid' %}
+
+                                    <span class="status status-paid">
+                                        Paid
+                                    </span>
+
+                                {% elif order.Order_Status == 'Completed' %}
+
+                                    <span class="status status-completed">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-open">
+                                        {{ order.Order_Status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if order.Order_Status == 'Ready' %}
+
+                                    <form method="POST"
+                                          action="/complete-order/{{ order.Order_ID }}">
+
+                                        <button class="action-button handoff-button">
+                                            Handed off
+                                        </button>
+
+                                    </form>
+
+                                {% elif order.Order_Status in ['Pending', 'Open', 'Paid'] %}
+
+                                    <form method="POST"
+                                          action="/mark-ready/{{ order.Order_ID }}">
+
+                                        <button class="action-button">
+                                            Mark ready
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No orders are due today.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <p class="note">
+                    Orders are prepared according to their
+                    scheduled pickup or delivery time.
+                </p>
+
+            </section>
+
+            <div class="right-column">
+
+                <!-- Expiring Stock -->
+
+                <section class="panel">
+
+                    <h2>Expiring in the next 2 days</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>On hand</th>
+                                <th>Sell by</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for product in expiring %}
+
+                            <tr>
+
+                                <td>{{ product.Product_Name }}</td>
+
+                                <td>{{ product.Qty_On_Hand }}</td>
+
+                                <td>
+                                    <span class="status status-expiring">
+
+                                        {% if product.Days_Left < 0 %}
+                                            Expired
+                                        {% elif product.Days_Left == 0 %}
+                                            Today
+                                        {% elif product.Days_Left == 1 %}
+                                            Tomorrow
+                                        {% else %}
+                                            {{ product.Sell_By.strftime('%b %d') }}
+                                        {% endif %}
+
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="action-button markdown-button"
+                                            onclick="alert('Markdown feature is not connected yet.')">
+                                        Mark down
+                                    </button>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    No expiring stock.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </section>
+
+                <!-- Reorder Point -->
+
+                <section class="panel">
+
+                    <h2>At reorder point</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>On hand</th>
+                                <th>Cheapest supplier</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for product in reorder %}
+
+                            <tr>
+
+                                <td>{{ product.Product_Name }}</td>
+
+                                <td>
+
+                                    <span class="low-stock">
+                                        {{ product.Qty_On_Hand }}
+                                    </span>
+
+                                    / {{ product.Reorder_Point }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ product.Supplier_Name or 'No supplier' }}
+
+                                    {% if product.Supplier_Price is not none %}
+
+                                        <small>
+                                            ${{ "%.2f"|format(product.Supplier_Price) }}
+                                        </small>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="3" class="empty">
+                                    No products require reordering.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                    <p class="note">
+                        The manager approves purchase orders
+                        through the Manager Portal.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Form | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+        }
+
+        .brand p {
+            font-size: 13px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        .portal-badge {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 11px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .staff-name {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .signout {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 9px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        /* Main Content */
+
+        main {
+            width: 88%;
+            max-width: 1400px;
+            margin: 28px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .waste-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 18px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .panel h2 {
+            color: #1c503e;
+            font-size: 24px;
+            margin-bottom: 17px;
+        }
+
+        /* Waste Form */
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background-color: #faf9f5;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #222;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #3b6b58;
+        }
+
+        .record-button {
+            background-color: #cb542e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .record-button:hover {
+            background-color: #a94425;
+        }
+
+        /* Success and Error Messages */
+
+        .success {
+            background-color: #e0f5e9;
+            color: #1c503e;
+            border: 1px solid #add3bc;
+            border-radius: 10px;
+            padding: 17px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .error {
+            background-color: #fce1e1;
+            color: #a01d25;
+            border: 1px solid #e8b3b3;
+            border-radius: 10px;
+            padding: 17px;
+            margin-bottom: 18px;
+        }
+
+        /* Recent Waste Table */
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: #777;
+            background-color: #fafafa;
+            font-size: 13px;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            font-size: 14px;
+            padding: 13px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th:last-child,
+        td:last-child {
+            text-align: right;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+            padding: 22px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid #e3dfd7;
+            margin-top: 45px;
+            padding: 25px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 1200px) {
+
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                flex-basis: 100%;
+                flex-wrap: wrap;
+                order: 3;
+            }
+        }
+
+        @media (max-width: 850px) {
+
+            main {
+                width: 94%;
+            }
+
+            .waste-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Staff Navigation -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+
+        </div>
+
+        <span class="portal-badge">Staff Portal</span>
+
+        <nav>
+            <a href="/employee">Today</a>
+            <a href="/receive-shipment">Receive Shipment</a>
+            <a href="/waste" class="active">Waste Form</a>
+            <a href="/customers">Customers</a>
+            <a href="/order">New Order</a>
+        </nav>
+
+        <span class="staff-name">
+            {{ staff_name }} · {{ staff_role }}
+        </span>
+
+        <a href="/logout" class="signout">Sign out</a>
+
+    </header>
+
+    <main>
+
+        <h1>Waste form</h1>
+
+        <p class="subtitle">
+            Select anything that is thrown out and pick a reason.
+            The monthly waste report uses these entries.
+        </p>
+
+        {% if success %}
+            <p class="success">{{ success }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <div class="waste-layout">
+
+            <!-- Record Waste Form -->
+
+            <section class="panel">
+
+                <h2>Record waste</h2>
+
+                <form action="/waste" method="POST">
+
+                    <div class="form-group">
+
+                        <label for="product_id">
+                            Product
+                        </label>
+
+                        <select id="product_id"
+                                name="product_id"
+                                onchange="updateQuantity()"
+                                required>
+
+                            <option value="">
+                                Choose a product...
+                            </option>
+
+                            {% for product in products %}
+
+                            <option
+                                value="{{ product.Product_ID }}"
+                                data-stock="{{ product.Qty_On_Hand }}">
+
+                                {{ product.Product_Name }}
+                                — {{ product.Qty_On_Hand }} on hand
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            min="1"
+                            value="1"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="reason">
+                            Reason
+                        </label>
+
+                        <select id="reason"
+                                name="reason"
+                                required>
+
+                            <option value="Expired">Expired</option>
+                            <option value="Wilted">Wilted</option>
+                            <option value="Damaged">Damaged</option>
+                            <option value="Customer return">
+                                Customer return
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="record-button">
+
+                        Record waste
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Recent Waste Records -->
+
+            <section class="panel">
+
+                <h2>Recent waste</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Reason</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in waste_records %}
+
+                            <tr>
+
+                                <td>
+                                    {{ record.Waste_Date.strftime('%b %d') }}
+                                </td>
+
+                                <td>
+                                    {{ record.Product_Name }}
+                                </td>
+
+                                <td>
+                                    {{ record.Qty_Wasted }}
+                                </td>
+
+                                <td>
+                                    {{ record.Waste_Reason }}
+                                </td>
+
+                                <td>
+                                    ${{ "%.2f"|format(record.Waste_Cost) }}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    No waste records available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Secret Gardens &amp; Gems ·
+        The Royal Hawaiian · Waikīkī, Hawaiʻi
+    </footer>
+
+    <script>
+
+        function updateQuantity() {
+
+            const select = document.getElementById("product_id");
+            const selected = select.options[select.selectedIndex];
+            const quantity = document.getElementById("quantity");
+
+            if (selected.value) {
+
+                const stock = Number(selected.dataset.stock);
+
+                quantity.max = stock;
+
+                if (Number(quantity.value) > stock) {
+                    quantity.value = stock;
+                }
+
+            } else {
+
+                quantity.removeAttribute("max");
+
+            }
+        }
+
+        updateQuantity();
+
+    </script>
+
+</body>
+</html>

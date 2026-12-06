@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        .back-button {
+            color: #1c503e;
+            background-color: #f6c655;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .login-card {
+            width: 90%;
+            max-width: 440px;
+            margin: 70px auto;
+            padding: 35px;
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 22px;
+        }
+
+        .portal-badge {
+            display: inline-block;
+            background-color: #f6c655;
+            color: #1c503e;
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 27px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            background-color: #faf9f5;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: 2px solid #3b6b58;
+        }
+
+        .login-button {
+            width: 100%;
+            background-color: #1c503e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background-color: #2f7056;
+        }
+
+        .error {
+            background-color: #fce1e1;
+            color: #a01d25;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .login-card {
+                margin: 35px auto;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+
+        </div>
+
+        <a href="/" class="back-button">
+            Back to shop
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="login-card">
+
+            <span class="portal-badge">
+                Authorized Staff Only
+            </span>
+
+            <h1>Staff sign in</h1>
+
+            <p class="subtitle">
+                Sign in to access your employee or manager portal.
+            </p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form action="/staff" method="POST">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required>
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+                <button type="submit" class="login-button">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                Access is restricted according to your staff role.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

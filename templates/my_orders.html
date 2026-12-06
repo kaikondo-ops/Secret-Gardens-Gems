@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 9px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .staff-button {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 11px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Main Content */
+
+        main {
+            width: 88%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        /* Email Search */
+
+        .search-panel {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 750px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            background-color: #faf9f5;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #3b6b58;
+        }
+
+        .search-button {
+            background-color: #1c503e;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background-color: #2f7056;
+        }
+
+        /* Order History Table */
+
+        .orders-panel {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 20px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 18px 10px;
+            font-size: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th:last-child,
+        td:last-child {
+            text-align: right;
+        }
+
+        /* Order Status */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-green {
+            background-color: #d4f5df;
+            color: #166534;
+        }
+
+        .status-yellow {
+            background-color: #fff0c2;
+            color: #795800;
+        }
+
+        .status-red {
+            background-color: #fce1e1;
+            color: #a01d25;
+        }
+
+        .no-orders {
+            padding: 20px;
+            color: #666;
+            text-align: center;
+        }
+
+        .error {
+            color: darkred;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 1100px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                flex-basis: 100%;
+                order: 3;
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                width: 94%;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-button {
+                width: 100%;
+            }
+
+            table {
+                min-width: 750px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="/">Shop</a>
+            <a href="/#featured">Gift Catalog</a>
+            <a href="/order">Order</a>
+            <a href="/my-orders" class="active">My Orders</a>
+            <a href="/help">Help</a>
+        </nav>
+
+        <a href="/staff" class="staff-button">
+            Staff sign in
+        </a>
+
+    </header>
+
+    <main>
+
+        <h1>My orders</h1>
+
+        <p class="subtitle">
+            Enter the email you ordered with to see
+            the status of every order.
+        </p>
+
+        <!-- Email Search Form -->
+
+        <section class="search-panel">
+
+            <form action="/my-orders" method="POST">
+
+                <label for="email">Email</label>
+
+                <div class="search-row">
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        value="{{ email or '' }}"
+                        placeholder="Enter your email address"
+                        required>
+
+                    <button type="submit" class="search-button">
+                        Find my orders
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        {% if error %}
+
+            <p class="error">{{ error }}</p>
+
+        {% endif %}
+
+        <!-- Order History -->
+
+        {% if searched and not error %}
+
+        <section class="orders-panel">
+
+            {% if orders %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Placed</th>
+                        <th>Items</th>
+                        <th>Fulfillment</th>
+                        <th>Ready by</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>{{ order.Order_ID }}</td>
+
+                        <td>
+                            {{ order.Order_Date.strftime('%b %d') }}
+                        </td>
+
+                        <td>{{ order.Items }}</td>
+
+                        <td>{{ order.Fulfillment }}</td>
+
+                        <td>
+                            {% if order.Due_DateTime %}
+                                {{ order.Due_DateTime.strftime(
+                                    '%b %d, %I:%M %p'
+                                ) }}
+                            {% else %}
+                                Not scheduled
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if order.Order_Status in
+                                ['Paid', 'Ready', 'Completed'] %}
+
+                                <span class="status status-green">
+                                    {{ order.Order_Status }}
+                                </span>
+
+                            {% elif order.Order_Status == 'Cancelled' %}
+
+                                <span class="status status-red">
+                                    {{ order.Order_Status }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="status status-yellow">
+                                    {{ order.Order_Status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            ${{ "%.2f"|format(order.Total) }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <p class="no-orders">
+                    No orders were found for this email address.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

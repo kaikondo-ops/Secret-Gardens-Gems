@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marketing | Secret Gardens & Gems</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        /* Navigation */
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background-color: #fff5e7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            color: #d6e5dc;
+            margin-top: 4px;
+        }
+
+        .portal-badge {
+            background-color: #fff0d2;
+            color: #1c503e;
+            padding: 9px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .signout {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 10px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Main Page */
+
+        main {
+            width: 88%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .panel {
+            background-color: white;
+            border: 1px solid #e2ded6;
+            border-radius: 18px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .panel h2 {
+            color: #1c503e;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        /* Customer Filter */
+
+        .filter-panel {
+            margin-bottom: 18px;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .filter-note {
+            font-size: 13px;
+            color: #777;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        input:not([type="checkbox"]),
+        select {
+            width: 100%;
+            background-color: #faf9f5;
+            border: 1px solid #d5d1c9;
+            border-radius: 11px;
+            padding: 11px 13px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #8bb29f;
+        }
+
+        .days-input {
+            width: 120px;
+        }
+
+        /* Promotion Layout */
+
+        .marketing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Tables */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            color: #666;
+            text-transform: uppercase;
+            text-align: left;
+            font-size: 12px;
+            padding: 12px 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #ededed;
+        }
+
+        .number {
+            text-align: right;
+        }
+
+        .promo-price {
+            max-width: 110px;
+        }
+
+        .customer-email {
+            display: block;
+            font-size: 12px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .customer-list {
+            max-height: 570px;
+            overflow-y: auto;
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #1c503e;
+            cursor: pointer;
+        }
+
+        .small-note {
+            color: #777;
+            font-size: 13px;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+
+        .primary-button {
+            background-color: #1c503e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary-button:hover {
+            background-color: #357457;
+        }
+
+        .secondary-button {
+            background-color: white;
+            color: #1c503e;
+            border: 1px solid #1c503e;
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background-color: white;
+            border: 1px solid #e2ded6;
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .success {
+            padding: 16px;
+            color: #1c503e;
+            background-color: #e0f3e7;
+            border: 1px solid #9ecbb0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .error {
+            padding: 16px;
+            color: darkred;
+            background-color: #fce1e1;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            border-top: 1px solid #e2ded6;
+            text-align: center;
+            color: #777;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 950px) {
+            .marketing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                width: 94%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">🌺</div>
+
+        <div>
+            <h2>Secret Gardens &amp; Gems</h2>
+            <p>at The Royal Hawaiian · Waikīkī</p>
+        </div>
+
+    </div>
+
+    <span class="portal-badge">Manager Portal</span>
+
+    <nav>
+
+        <a href="/manager">Overview</a>
+        <a href="/reports/daily-sales">Reports</a>
+        <a href="/marketing" class="active">Marketing</a>
+        <a href="/manager#inventory">Products &amp; Suppliers</a>
+        <a href="/employee">Staff View</a>
+
+    </nav>
+
+    <div class="account">
+
+        <span>{{ username }} · Manager</span>
+
+        <a href="/logout" class="signout">
+            Sign out
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <h1>Marketing</h1>
+
+    <p class="subtitle">
+        Create a markdown, flyer, catalog or email promotion
+        and target the right customers.
+    </p>
+
+    {% if success %}
+        <div class="success">{{ success }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+
+    <!-- Customer Search -->
+
+    <section class="panel filter-panel">
+
+        <form method="GET"
+              action="/marketing"
+              class="filter-form">
+
+            <div>
+
+                <label for="category">
+                    Customers who bought
+                </label>
+
+                <select name="category" id="category">
+
+                    <option value="All">All products</option>
+
+                    {% for item in categories %}
+
+                        <option value="{{ item.Category }}"
+                            {% if category == item.Category %}
+                                selected
+                            {% endif %}>
+
+                            {{ item.Category }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="days-input">
+
+                <label for="days">
+                    In the last (days)
+                </label>
+
+                <input type="number"
+                       id="days"
+                       name="days"
+                       value="{{ days }}"
+                       min="1"
+                       max="3650"
+                       required>
+
+            </div>
+
+            <button type="submit" class="primary-button">
+                Find customers
+            </button>
+
+            <p class="filter-note">
+                Only customers who opted into marketing are listed.
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- Promotion Form -->
+
+    <form method="POST" action="/marketing">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <input type="hidden"
+               name="category"
+               value="{{ category }}">
+
+        <input type="hidden"
+               name="days"
+               value="{{ days }}">
+
+
+        <div class="marketing-grid">
+
+            <!-- Left Column -->
+
+            <section class="panel">
+
+                <h2>1. Promotion</h2>
+
+                <div class="form-grid">
+
+                    <div>
+
+                        <label for="promo_name">Name</label>
+
+                        <input type="text"
+                               id="promo_name"
+                               name="promo_name"
+                               placeholder="Holiday Lei Special"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div>
+
+                        <label for="promo_type">Type</label>
+
+                        <select id="promo_type"
+                                name="promo_type">
+
+                            <option value="Email">Email</option>
+                            <option value="Flyer">Flyer</option>
+                            <option value="Catalog">Catalog</option>
+                            <option value="Markdown">Markdown</option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <label for="start_date">Starts</label>
+
+                        <input type="date"
+                               id="start_date"
+                               name="start_date"
+                               value="{{ today }}"
+                               required>
+
+                    </div>
+
+                    <div>
+
+                        <label for="end_date">Ends</label>
+
+                        <input type="date"
+                               id="end_date"
+                               name="end_date"
+                               value="{{ end_date }}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <h2>2. Featured products &amp; promo prices</h2>
+
+                <p class="small-note">
+                    Enter a promotional price for each product
+                    you want to include. Leave other products blank.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th class="number">List price</th>
+                                <th>Promo price</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for product in products %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ product.Product_Name }}
+                                    </td>
+
+                                    <td class="number">
+                                        ${{ "%.2f"|format(product.List_Price) }}
+                                    </td>
+
+                                    <td>
+
+                                        <input
+                                            class="promo-price"
+                                            type="number"
+                                            name="price_{{ product.Product_ID }}"
+                                            min="0"
+                                            max="{{ product.List_Price }}"
+                                            step="0.01"
+                                            aria-label="Promotion price for {{ product.Product_Name }}">
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+                                    <td colspan="3">
+                                        No products found.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Right Column -->
+
+            <section class="panel">
+
+                <h2>
+                    3. Send to
+                    <span id="selected-count">
+                        {{ customers|length }}
+                    </span>
+                    customers
+                </h2>
+
+                <p class="small-note">
+                    Choose which eligible customers will receive
+                    this promotion.
+                </p>
+
+                <label>
+
+                    <input type="checkbox"
+                           id="select-all"
+                           {% if customers %}checked{% endif %}>
+
+                    Select all customers
+
+                </label>
+
+
+                <div class="table-container customer-list">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th></th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th class="number">Orders</th>
+                                <th>Last order</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for customer in customers %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <input type="checkbox"
+                                               class="customer-checkbox"
+                                               name="customer_ids"
+                                               value="{{ customer.Customer_ID }}"
+                                               aria-label="Select {{ customer.F_Name }} {{ customer.L_Name }}"
+                                               checked>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ customer.F_Name }}
+                                        {{ customer.L_Name }}
+
+                                        <span class="customer-email">
+
+                                            {{ customer.Cust_Email }}
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        {{ customer.Customer_Type }}
+                                    </td>
+
+                                    <td class="number">
+                                        {{ customer.Order_Count }}
+                                    </td>
+
+                                    <td>
+
+                                        {{ customer.Last_Order.strftime('%b %d') }}
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        No eligible customers found.
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <div class="action-bar">
+
+            <div>
+
+                <strong>Promotion distribution</strong>
+
+                <p class="small-note">
+                    Prototype mode: promotions are saved to the
+                    database. Distribution is simulated; no actual
+                    emails are sent.
+                </p>
+
+            </div>
+
+            <div>
+
+                <a href="/marketing" class="secondary-button">
+                    Clear
+                </a>
+
+                <button type="submit" class="primary-button">
+                    Create &amp; simulate sending
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer>
+
+    Secret Gardens &amp; Gems ·
+    The Royal Hawaiian · Waikīkī, Hawaiʻi
+
+</footer>
+
+
+<script>
+
+    const selectAll = document.getElementById("select-all");
+
+    const customerCheckboxes =
+        document.querySelectorAll(".customer-checkbox");
+
+    function updateCount() {
+
+        let count = 0;
+
+        customerCheckboxes.forEach(function(checkbox) {
+
+            if (checkbox.checked) {
+                count++;
+            }
+
+        });
+
+        document.getElementById("selected-count")
+            .textContent = count;
+
+        selectAll.checked =
+            customerCheckboxes.length > 0 &&
+            count === customerCheckboxes.length;
+
+        selectAll.indeterminate =
+            count > 0 && count < customerCheckboxes.length;
+
+    }
+
+    selectAll.addEventListener("change", function() {
+
+        customerCheckboxes.forEach(function(checkbox) {
+
+            checkbox.checked = selectAll.checked;
+
+        });
+
+        updateCount();
+
+    });
+
+    customerCheckboxes.forEach(function(checkbox) {
+
+        checkbox.addEventListener("change", updateCount);
+
+    });
+
+    updateCount();
+
+</script>
+
+</body>
+</html>

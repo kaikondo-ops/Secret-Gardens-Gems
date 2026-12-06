@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 9px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .staff-button {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 11px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Main Content */
+
+        main {
+            max-width: 1400px;
+            width: 88%;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 22px;
+            font-size: 17px;
+        }
+
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 22px;
+        }
+
+        .panel {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .panel h2 {
+            color: #1c503e;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Order Items */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 8px;
+            border-bottom: 1px solid #e3dfd7;
+            text-align: left;
+        }
+
+        th {
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        th:last-child,
+        td:last-child {
+            text-align: right;
+        }
+
+        .quantity {
+            width: 65px;
+            text-align: center;
+        }
+
+        .total-row {
+            font-weight: bold;
+        }
+
+        .add-product {
+            margin-top: 15px;
+        }
+
+        .add-product-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 7px;
+        }
+
+        .clear-button {
+            border: 1px solid #1c503e;
+            border-radius: 25px;
+            color: #1c503e;
+            background-color: white;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Customer Form */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            background-color: #faf9f5;
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #222;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #3b6b58;
+        }
+
+        .payment-note {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+        }
+
+        .submit-button {
+            background-color: #cb542e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 23px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background-color: #a94425;
+        }
+
+        .remove-button {
+            border: none;
+            background: transparent;
+            color: #a94425;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 5px;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 1100px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                flex-basis: 100%;
+                order: 3;
+            }
+
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                width: 94%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 10px 4px;
+                font-size: 12px;
+            }
+
+            .quantity {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <div class="brand">
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/">Shop</a>
+            <a href="/#featured">Gift Catalog</a>
+            <a href="/order" class="active">Order</a>
+            <a href="/my-orders">My Orders</a>
+            <a href="/help">Help</a>
+        </nav>
+
+        <a href="/staff" class="staff-button">
+            Staff sign in
+        </a>
+
+    </header>
+
+    <main>
+
+        <h1>Your order</h1>
+
+        <p class="subtitle">
+            Live stock is shown for every item, so we never
+            promise flowers we don't have.
+        </p>
+
+        {% if error %}
+            <p style="color: darkred; margin-bottom: 15px;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <form id="order-form" action="/confirmation" method="POST">
+
+    <input type="hidden" name="total" id="submit-total">
+      <input type="hidden" name="cart" id="submit-cart">
+
+            <div class="order-layout">
+
+                <!-- Left Panel: Order Items -->
+
+                <section class="panel">
+
+                    <h2>Items</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Available</th>
+                                <th>Line Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="order-items">
+
+                            <tr>
+                                <td colspan="5">
+                                    No products selected.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="4">Total</td>
+                                <td>
+                                    $<span id="order-total">0.00</span>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+
+                    <div class="add-product">
+
+                        <label for="product-select">
+                            Add another item
+                        </label>
+
+                        <div class="add-product-row">
+
+                            <select id="product-select"
+                                    onchange="addProduct()">
+
+                                <option value="">
+                                    Choose a product...
+                                </option>
+
+                                {% for product in products or [] %}
+
+                                <option
+                                    value="{{ product.Product_ID }}"
+                                    data-name="{{ product.Product_Name }}"
+                                    data-price="{{ product.List_Price }}"
+                                    data-stock="{{ product.Qty_On_Hand }}"
+
+                                    {% if product.Qty_On_Hand <= 0 %}
+                                        disabled
+                                    {% endif %}>
+
+                                    {{ product.Product_Name }}
+                                    — ${{ "%.2f"|format(product.List_Price) }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="button"
+                                    class="clear-button"
+                                    onclick="clearOrder()">
+
+                                Clear
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Right Panel: Customer Information -->
+
+                <section class="panel">
+
+                    <h2>Customer, pickup or delivery, payment</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="f_name">First name</label>
+
+                            <input type="text"
+                                   id="f_name"
+                                   name="f_name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="l_name">Last name</label>
+
+                            <input type="text"
+                                   id="l_name"
+                                   name="l_name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer_type">I am a...</label>
+
+                            <select id="customer_type"
+                                    name="customer_type">
+
+                                <option value="Hotel Guest">
+                                    Hotel Guest
+                                </option>
+
+                                <option value="Visitor">
+                                    Visitor
+                                </option>
+
+                                <option value="Local">
+                                    Local
+                                </option>
+
+                                <option value="Concierge">
+                                    Hotel Concierge
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fulfillment">
+                                How would you like it?
+                            </label>
+
+                            <select id="fulfillment"
+                                    name="fulfillment"
+                                    onchange="toggleDelivery()">
+
+                                <option value="Pickup">Pickup</option>
+                                <option value="Delivery">Delivery</option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="due_datetime">Ready by</label>
+
+                            <input type="datetime-local"
+                                   id="due_datetime"
+                                   name="due_datetime"
+                                   required>
+                        </div>
+
+                        <div class="form-group full-width"
+                             id="delivery-group"
+                             hidden>
+
+                            <label for="delivery_address">
+                                Delivery address or hotel room
+                            </label>
+
+                            <input type="text"
+                                   id="delivery_address"
+                                   name="delivery_address"
+                                   placeholder="Hotel name, room number or address">
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="payment_method">Payment</label>
+
+                            <select id="payment_method"
+                                    name="payment_method">
+
+                                <option value="Card">
+                                    Card (secure payment processor)
+                                </option>
+
+                                <option value="Cash">
+                                    Cash at pickup or delivery
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <p class="payment-note full-width">
+                            Card numbers will be entered through a
+                            secure payment processor and will never
+                            be stored in our database.
+                        </p>
+
+                        <label class="checkbox-row full-width">
+
+                            <input type="checkbox"
+                                   name="marketing_opt_in"
+                                   value="1">
+
+                            Email me specials and new lei
+
+                        </label>
+
+                        <div class="full-width">
+
+                            <button type="submit"
+                                    class="submit-button">
+
+                                Pay &amp; place order
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script>
+
+        let cart = [];
+
+        function addProduct() {
+
+            const select = document.getElementById("product-select");
+            const product = select.options[select.selectedIndex];
+
+            if (!product.value) return;
+
+            const id = product.value;
+            const name = product.dataset.name;
+            const price = Number(product.dataset.price);
+            const stock = Number(product.dataset.stock);
+
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+
+                if (existing.quantity >= stock) {
+                    alert("No additional stock available.");
+                    select.value = "";
+                    return;
+                }
+
+                existing.quantity += 1;
+
+            } else {
+
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    stock: stock,
+                    quantity: 1
+                });
+
+            }
+
+            select.value = "";
+
+            updateOrder();
+        }
+
+        function updateOrder() {
+
+            const table = document.getElementById("order-items");
+
+            table.replaceChildren();
+
+            let total = 0;
+
+            cart.forEach(function(item) {
+
+                const subtotal = item.price * item.quantity;
+
+                total += subtotal;
+
+                const row = table.insertRow();
+
+                row.insertCell().textContent = item.name;
+
+                row.insertCell().textContent =
+                    "$" + item.price.toFixed(2);
+
+                const quantityCell = row.insertCell();
+
+                const quantity = document.createElement("input");
+
+                quantity.type = "number";
+                quantity.className = "quantity";
+                quantity.min = 1;
+                quantity.max = item.stock;
+                quantity.value = item.quantity;
+
+                quantity.onchange = function() {
+
+                    item.quantity = Math.min(
+                        item.stock,
+                        Math.max(1, Math.floor(Number(this.value) || 1))
+                    );
+
+                    updateOrder();
+                };
+
+                quantityCell.appendChild(quantity);
+
+                row.insertCell().textContent = item.stock;
+
+                const totalCell = row.insertCell();
+
+                totalCell.textContent =
+                    "$" + subtotal.toFixed(2);
+
+                const remove = document.createElement("button");
+
+                remove.type = "button";
+                remove.textContent = "×";
+                remove.className = "remove-button";
+                remove.title = "Remove " + item.name;
+
+                remove.onclick = function() {
+
+                    cart = cart.filter(p => p.id !== item.id);
+
+                    updateOrder();
+
+                };
+
+                totalCell.appendChild(remove);
+
+            });
+
+            if (cart.length === 0) {
+
+                const row = table.insertRow();
+                const cell = row.insertCell();
+
+                cell.colSpan = 5;
+                cell.textContent = "No products selected.";
+
+            }
+
+            document.getElementById("order-total").textContent =
+                total.toFixed(2);
+        }
+
+        function clearOrder() {
+
+            cart = [];
+
+            updateOrder();
+        }
+
+        function toggleDelivery() {
+
+            const delivery =
+                document.getElementById("fulfillment").value === "Delivery";
+
+            document.getElementById("delivery-group").hidden = !delivery;
+
+            document.getElementById("delivery_address").required = delivery;
+        }
+
+        // Temporary order submission
+
+       document.getElementById("order-form")
+    .addEventListener("submit", function(event) {
+
+        if (cart.length === 0) {
+            event.preventDefault();
+            alert("Please select at least one product.");
+            return;
+        }
+
+        let total = 0;
+
+        cart.forEach(function(item) {
+            total += item.price * item.quantity;
+        });
+
+        document.getElementById("submit-total").value =
+            total.toFixed(2);
+
+        document.getElementById("submit-cart").value =
+            JSON.stringify(cart);
+
+    });
+
+    </script>
+
+</body>
+</html>

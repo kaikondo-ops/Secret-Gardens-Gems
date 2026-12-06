@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: #fff5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 4px;
+            color: #d6e5dc;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 9px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .staff-button {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 11px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        main {
+            width: 88%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .confirmation-card {
+            max-width: 820px;
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .order-details {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .paid-status {
+            background-color: #d4f5df;
+            color: #166534;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .pending-status {
+            background-color: #fff0c2;
+            color: #795800;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .message {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .message a {
+            color: #1c503e;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button {
+            background-color: #1c503e;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            padding: 13px 24px;
+            border: 1px solid #1c503e;
+        }
+
+        .secondary-button {
+            background-color: white;
+            color: #1c503e;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            padding: 13px 24px;
+            border: 1px solid #1c503e;
+        }
+
+        .primary-button:hover {
+            background-color: #2f7056;
+        }
+
+        .secondary-button:hover {
+            background-color: #eaf3ed;
+        }
+
+        @media (max-width: 1100px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                flex-basis: 100%;
+                order: 3;
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                width: 94%;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <div class="logo">🌺</div>
+
+            <div>
+                <h2>Secret Gardens &amp; Gems</h2>
+                <p>at The Royal Hawaiian · Waikīkī</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/">Shop</a>
+            <a href="/#featured">Gift Catalog</a>
+            <a href="/order" class="active">Order</a>
+            <a href="/my-orders">My Orders</a>
+            <a href="/help">Help</a>
+        </nav>
+
+        <a href="/staff" class="staff-button">
+            Staff sign in
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="confirmation-card">
+
+            {% if preview %}
+                <h1>Mahalo! Order preview.</h1>
+            {% else %}
+                <h1>Mahalo! Order #{{ order_id }} is placed.</h1>
+            {% endif %}
+
+            <p class="order-details">
+
+                Total <strong>${{ "%.2f"|format(total) }}</strong>
+
+                · Status
+
+                {% if payment_status == 'Paid' %}
+
+                    <span class="paid-status">Paid</span>
+
+                    · Card approved, code
+                    <strong>{{ approval_code }}</strong>
+
+                {% else %}
+
+                    <span class="pending-status">
+                        {{ payment_status }}
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+            <p class="message">
+                {% if preview %}
+                    This is a demonstration. No order or payment
+                    has been recorded.
+                {% else %}
+                    Thank you for shopping with Secret Gardens &amp; Gems.
+                {% endif %}
+            </p>
+
+            <div class="buttons">
+
+                <a href="/" class="primary-button">
+                    Done
+                </a>
+
+                <a href="/order" class="secondary-button">
+                    New order
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
