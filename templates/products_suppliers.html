@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Suppliers | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fcf6ed;
+            color: #222;
+        }
+
+        header {
+            background-color: #1c503e;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 5px;
+            color: #d6e5dc;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 9px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #3b6b58;
+        }
+
+        .portal-badge {
+            background-color: #fae8da;
+            color: #1c503e;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .signout {
+            background-color: #f6c655;
+            color: #1c503e;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1c503e;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #1c503e;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            padding: 14px 10px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #f8faf8;
+        }
+
+        .supplier-contact {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 4px;
+        }
+
+        .low-stock {
+            background-color: #fce1e1;
+            color: #a01d25;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .in-stock {
+            background-color: #d4f5df;
+            color: #166534;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .reorder-badge {
+            background-color: #fff0c2;
+            color: #795800;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fcf9f3;
+            font-size: 14px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        .price-input {
+            width: 100px;
+        }
+
+        .price-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .current-price {
+            color: #1c503e;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #1c503e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2f7056;
+        }
+
+        .view-label {
+            display: inline-block;
+            background-color: #fff0d9;
+            color: #945016;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            margin-top: 45px;
+            padding: 25px;
+            border-top: 1px solid #e3dfd7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <h2>🌺 Secret Gardens &amp; Gems</h2>
+            <p>at The Royal Hawaiian · Waikīkī</p>
+        </div>
+
+        <span class="portal-badge">Manager Portal</span>
+
+        <nav>
+            <a href="/manager">Overview</a>
+            <a href="/reports">Reports</a>
+            <a href="/marketing">Marketing</a>
+
+            <a href="/products-suppliers" class="active">
+                Products &amp; Suppliers
+            </a>
+
+            <a href="/employee">Staff View</a>
+        </nav>
+
+        <a href="/logout" class="signout">Sign out</a>
+
+    </header>
+
+    <main>
+
+        <h1>Products &amp; Suppliers</h1>
+
+        <p class="description">
+            Manage supplier prices, compare purchasing costs,
+            and prevent inventory stockouts.
+        </p>
+
+
+        <!-- Recommended Reorders -->
+
+        <section class="card">
+
+            <h2>
+                Recommended Reorders
+
+                <span class="reorder-badge">
+                    {{ reorder_items|length }} recommendations
+                </span>
+            </h2>
+
+            <span class="view-label">
+                V_REORDER
+            </span>
+
+            <p class="card-description">
+                Products requiring replenishment and their
+                recommended lowest-cost suppliers.
+            </p>
+
+            {% if reorder_items %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+
+                            {% for column in reorder_columns %}
+
+                            <th>
+                                {{ column.replace('_', ' ') }}
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in reorder_items %}
+
+                        <tr>
+
+                            {% for column in reorder_columns %}
+
+                            <td>
+                                {{ item[column] }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p>No products currently require replenishment.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Supplier Product Pricing -->
+
+        <section class="card">
+
+            <h2>Supplier Product Pricing</h2>
+
+            <p class="card-description">
+                Compare supplier prices for each product.
+                Update purchasing prices directly from this page.
+            </p>
+
+            <input
+                type="text"
+                id="search"
+                class="search-box"
+                placeholder="Search products or suppliers..."
+                oninput="filterProducts()">
+
+            <div class="table-container">
+
+                <table id="product-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Reorder Point</th>
+                            <th>Supplier</th>
+                            <th>Supplier Price</th>
+                            <th>Update Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ product.Product_Name }}
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                {% if product.Qty_On_Hand <= product.Reorder_Point %}
+
+                                <span class="low-stock">
+                                    {{ product.Qty_On_Hand }}
+                                </span>
+
+                                {% else %}
+
+                                <span class="in-stock">
+                                    {{ product.Qty_On_Hand }}
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ product.Reorder_Point }}
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    {{ product.Supplier_Name }}
+                                </strong>
+
+                                <div class="supplier-contact">
+
+                                    {{ product.Supplier_Email }}
+
+                                    <br>
+
+                                    {{ product.Supplier_Phone }}
+
+                                </div>
+
+                            </td>
+
+                            <td class="current-price">
+
+                                ${{ "%.2f"|format(product.Supplier_Price) }}
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    action="/products-suppliers"
+                                    class="price-form">
+
+                                    <input
+                                        type="hidden"
+                                        name="supplier_id"
+                                        value="{{ product.Supplier_ID }}">
+
+                                    <input
+                                        type="hidden"
+                                        name="product_id"
+                                        value="{{ product.Product_ID }}">
+
+                                    <input
+                                        type="number"
+                                        name="supplier_price"
+                                        class="price-input"
+                                        value="{{ product.Supplier_Price }}"
+                                        step="0.01"
+                                        min="0"
+                                        required>
+
+                                    <button type="submit">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                No supplier products found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Secret Gardens &amp; Gems · The Royal Hawaiian ·
+        Manager Portal
+    </footer>
+
+    <script>
+
+        function filterProducts() {
+
+            const search = document.getElementById("search")
+                .value.toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#product-table tbody tr"
+            );
+
+            rows.forEach(function(row) {
+
+                const text = row.textContent.toLowerCase();
+
+                row.style.display =
+                    text.includes(search) ? "" : "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -7,10 +7,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from flask import session, redirect
 import os
-from flask import session, redirect
 from werkzeug.security import check_password_hash
 from datetime import timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import InvalidOperation
 import secrets
 from flask import url_for
 
@@ -1937,7 +1936,89 @@ def marketing():
         error=error_message
 
     )
+@app.route('/products-suppliers', methods=['GET', 'POST'])
+def products_suppliers():
 
+    if session.get('role', '').lower() != 'manager':
+        return redirect('/staff')
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    if request.method == 'POST':
+
+        supplier_id = request.form['supplier_id']
+        product_id = request.form['product_id']
+        supplier_price = request.form['supplier_price']
+
+        try:
+            from decimal import Decimal
+
+            price = Decimal(supplier_price)
+
+            if not price.is_finite() or price < 0:
+                raise ValueError("Invalid supplier price.")
+
+            cursor.execute("""
+                UPDATE SUPPLIER_PRODUCT
+                SET Supplier_Price = %s
+                WHERE Supplier_ID = %s
+                AND Product_ID = %s;
+            """, (price, supplier_id, product_id))
+
+            conn.commit()
+
+        except Exception as e:
+            conn.rollback()
+            cursor.close()
+            conn.close()
+            return "Could not update supplier price.", 400
+
+        cursor.close()
+        conn.close()
+
+        return redirect('/products-suppliers')
+
+    # Retrieve products and supplier prices
+    cursor.execute("""
+        SELECT PRODUCT.Product_ID,
+               PRODUCT.Product_Name,
+               PRODUCT.Qty_On_Hand,
+               PRODUCT.Reorder_Point,
+               SUPPLIER.Supplier_ID,
+               SUPPLIER.Supplier_Name,
+               SUPPLIER.Supplier_Email,
+               SUPPLIER.Supplier_Phone,
+               SUPPLIER_PRODUCT.Supplier_Price
+        FROM PRODUCT
+        JOIN SUPPLIER_PRODUCT
+            ON PRODUCT.Product_ID = SUPPLIER_PRODUCT.Product_ID
+        JOIN SUPPLIER
+            ON SUPPLIER_PRODUCT.Supplier_ID = SUPPLIER.Supplier_ID
+        ORDER BY PRODUCT.Product_Name,
+                 SUPPLIER_PRODUCT.Supplier_Price;
+    """)
+
+    products = cursor.fetchall()
+
+    # Use existing view for reorder recommendations
+    cursor.execute("""
+        SELECT *
+        FROM V_REORDER;
+    """)
+
+    reorder_items = cursor.fetchall()
+    reorder_columns = cursor.column_names
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        'products_suppliers.html',
+        products=products,
+        reorder_items=reorder_items,
+        reorder_columns=reorder_columns
+    )
 
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
