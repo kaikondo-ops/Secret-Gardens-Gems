@@ -65,8 +65,9 @@ def index():
                 cursor = conn.cursor(dictionary=True)
 
                 query = """
-SELECT Product_ID, Product_Name, Category,
-       List_Price, Qty_On_Hand, Image_File
+       SELECT Product_ID, Product_Name, Category,
+       List_Price, Qty_On_Hand, Image_File,
+       Gift_Description
 FROM PRODUCT
 WHERE List_Price BETWEEN %s AND %s
 AND Is_Active = 1
@@ -2018,6 +2019,170 @@ def products_suppliers():
         products=products,
         reorder_items=reorder_items,
         reorder_columns=reorder_columns
+    )
+
+@app.route('/receive-shipment', methods=['GET', 'POST'])
+def receive_shipment():
+
+    if not session.get('staff_id'):
+        return redirect('/staff')
+
+    if session.get('role') not in ['Employee', 'Manager']:
+        return "Access denied", 403
+
+    products = []
+    success_message = session.pop('shipment_success', None)
+    error_message = None
+
+    today = datetime.now(
+        ZoneInfo('Pacific/Honolulu')
+    ).date()
+
+    conn = None
+    cursor = None
+
+    try:
+
+        conn = get_db_connection()
+
+        if conn is None:
+            raise ValueError("Could not connect to MySQL.")
+
+        cursor = conn.cursor(dictionary=True)
+
+        if request.method == 'POST':
+
+            product_id = int(request.form['product_id'])
+            supplier_id = int(request.form['supplier_id'])
+            quantity = int(request.form['quantity'])
+
+            received_date = datetime.strptime(
+                request.form['received_date'],
+                '%Y-%m-%d'
+            ).date()
+
+            if quantity <= 0:
+                raise ValueError("Quantity must be greater than zero.")
+
+            if received_date > today:
+                raise ValueError("Arrival date cannot be in the future.")
+
+            # Verify product and supplier relationship
+
+            query = """
+            SELECT PRODUCT.Product_Name,
+                   SUPPLIER.Supplier_Name
+            FROM PRODUCT
+            JOIN SUPPLIER_PRODUCT
+                ON PRODUCT.Product_ID =
+                   SUPPLIER_PRODUCT.Product_ID
+            JOIN SUPPLIER
+                ON SUPPLIER_PRODUCT.Supplier_ID =
+                   SUPPLIER.Supplier_ID
+            WHERE PRODUCT.Product_ID = %s
+            AND SUPPLIER.Supplier_ID = %s
+            AND PRODUCT.Is_Active = 1;
+            """
+
+            cursor.execute(query, (product_id, supplier_id))
+            shipment = cursor.fetchone()
+
+            if shipment is None:
+                raise ValueError("Invalid product or supplier.")
+
+            # Update product inventory
+
+            query = """
+            UPDATE PRODUCT
+            SET Qty_On_Hand = Qty_On_Hand + %s,
+                Last_Received_Date = CASE
+                    WHEN Last_Received_Date IS NULL
+                    OR Last_Received_Date < %s
+                    THEN %s
+                    ELSE Last_Received_Date
+                END
+            WHERE Product_ID = %s;
+            """
+
+            cursor.execute(query, (
+                quantity,
+                received_date,
+                received_date,
+                product_id
+            ))
+
+            conn.commit()
+
+            session['shipment_success'] = (
+                f"Received {quantity} × "
+                f"{shipment['Product_Name']} from "
+                f"{shipment['Supplier_Name']}. "
+                f"Inventory updated successfully."
+            )
+
+            return redirect('/receive-shipment')
+
+    except ValueError as e:
+
+        if conn:
+            conn.rollback()
+
+        error_message = str(e)
+
+    except Exception as e:
+
+        if conn:
+            conn.rollback()
+
+        print("Shipment error:", e)
+        error_message = "Unable to receive shipment."
+
+    try:
+
+        if cursor:
+
+            query = """
+            SELECT PRODUCT.Product_ID,
+                   PRODUCT.Product_Name,
+                   PRODUCT.Qty_On_Hand,
+                   SUPPLIER.Supplier_ID,
+                   SUPPLIER.Supplier_Name
+            FROM PRODUCT
+            JOIN SUPPLIER_PRODUCT
+                ON PRODUCT.Product_ID =
+                   SUPPLIER_PRODUCT.Product_ID
+            JOIN SUPPLIER
+                ON SUPPLIER_PRODUCT.Supplier_ID =
+                   SUPPLIER.Supplier_ID
+            WHERE PRODUCT.Is_Active = 1
+            ORDER BY PRODUCT.Product_Name,
+                     SUPPLIER.Supplier_Name;
+            """
+
+            cursor.execute(query)
+            products = cursor.fetchall()
+
+    except Exception as e:
+
+        print(e)
+        error_message = "Unable to retrieve products."
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if conn:
+            conn.close()
+
+    return render_template(
+        'receive_shipment.html',
+        products=products,
+        today=today.isoformat(),
+        success=success_message,
+        error=error_message,
+        staff_name=session.get('staff_name', 'Staff'),
+        staff_role=session.get('role')
     )
 
 if __name__ == '__main__':

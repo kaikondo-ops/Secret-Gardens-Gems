@@ -366,7 +366,7 @@
             <a href="/employee" class="active">Today</a>
             <a href="/receive-shipment">Receive Shipment</a>
             <a href="/waste">Waste Form</a>
-            <a href="/customers">Customers</a>
+            <a href="/my-orders">Customers</a>
             <a href="/order">New Order</a>
         </nav>
 
@@ -399,14 +399,12 @@
                     + New order
                 </a>
 
-                <a href="/customers" class="button">
+                <a href="/my-orders" class="button">
                     Customer lookup
                 </a>
-
                 <a href="/receive-shipment" class="button">
-                    Receive shipment
+                     Receive shipment
                 </a>
-
                 <a href="/waste" class="button">
                     Waste form
                 </a>
@@ -577,7 +575,6 @@
                                 <th>Product</th>
                                 <th>On hand</th>
                                 <th>Sell by</th>
-                                <th></th>
                             </tr>
                         </thead>
 
@@ -607,14 +604,7 @@
                                     </span>
                                 </td>
 
-                                <td>
-                                    <button type="button"
-                                            class="action-button markdown-button"
-                                            onclick="alert('Markdown feature is not connected yet.')">
-                                        Mark down
-                                    </button>
-                                </td>
-
+                            
                             </tr>
 
                             {% else %}

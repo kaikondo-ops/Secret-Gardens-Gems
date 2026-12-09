@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receive Shipment | Secret Gardens & Gems</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fcf6ed;
+            color: #222;
+        }
+
+        header {
+            background: #1c503e;
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .brand p {
+            font-size: 13px;
+            margin: 4px 0;
+            color: #d6e5dc;
+        }
+
+        .portal-badge {
+            background: #f6c655;
+            color: #1c503e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 11px;
+            border-radius: 8px;
+        }
+
+        nav a.active,
+        nav a:hover {
+            background: #3b6b58;
+        }
+
+        .signout {
+            background: #f6c655;
+            color: #1c503e;
+            padding: 9px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            width: 88%;
+            max-width: 1500px;
+            margin: 28px auto;
+        }
+
+        h1, h2 {
+            color: #1c503e;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e3dfd7;
+            border-radius: 18px;
+            padding: 25px;
+            max-width: 750px;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1c503e;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 9px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #1c503e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel {
+            color: #1c503e;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d4f5df;
+            color: #166534;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .error {
+            background: #fce1e1;
+            color: #a01d25;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        <h2>🌺 Secret Gardens &amp; Gems</h2>
+        <p>at The Royal Hawaiian · Waikīkī</p>
+    </div>
+
+    <span class="portal-badge">Staff Portal</span>
+
+    <nav>
+        <a href="/employee">Today</a>
+        <a href="/receive-shipment" class="active">
+            Receive Shipment
+        </a>
+        <a href="/waste">Waste Form</a>
+        <a href="/my-orders">Customers</a>
+        <a href="/order">New Order</a>
+    </nav>
+
+    <span>{{ staff_name }} · {{ staff_role }}</span>
+
+    <a href="/logout" class="signout">Sign out</a>
+
+</header>
+
+<main>
+
+    <h1>Receive shipment</h1>
+
+    <p class="subtitle">
+        Record incoming supplier shipments and update inventory.
+    </p>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <section class="panel">
+
+        <h2>Shipment details</h2>
+
+        <form method="POST" action="/receive-shipment">
+
+            <label for="product">Product and supplier</label>
+
+            <select id="product" required onchange="selectProduct()">
+
+                <option value="">Select product and supplier</option>
+
+                {% for product in products %}
+
+                    <option
+                        value="{{ product.Product_ID }}"
+                        data-supplier="{{ product.Supplier_ID }}"
+                        data-stock="{{ product.Qty_On_Hand }}">
+
+                        {{ product.Product_Name }} —
+                        {{ product.Supplier_Name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <input type="hidden"
+                   name="product_id"
+                   id="product_id">
+
+            <input type="hidden"
+                   name="supplier_id"
+                   id="supplier_id">
+
+            <label>Current quantity on hand</label>
+
+            <input type="number"
+                   id="current_stock"
+                   readonly>
+
+            <label for="quantity">Quantity received</label>
+
+            <input type="number"
+                   id="quantity"
+                   name="quantity"
+                   min="1"
+                   required
+                   oninput="updateStock()">
+
+            <label>New quantity on hand</label>
+
+            <input type="number"
+                   id="new_stock"
+                   readonly>
+
+            <label for="received_date">Arrival date</label>
+
+            <input type="date"
+                   id="received_date"
+                   name="received_date"
+                   value="{{ today }}"
+                   max="{{ today }}"
+                   required>
+
+            <button type="submit">Confirm shipment</button>
+
+            <a href="/employee" class="cancel">Cancel</a>
+
+        </form>
+
+        <p class="note">
+            Confirming a shipment automatically increases
+            inventory and updates the product's last received date.
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+
+    function selectProduct() {
+
+        const select = document.getElementById("product");
+        const option = select.options[select.selectedIndex];
+
+        document.getElementById("product_id").value =
+            option.value;
+
+        document.getElementById("supplier_id").value =
+            option.dataset.supplier || "";
+
+        document.getElementById("current_stock").value =
+            option.dataset.stock || "";
+
+        updateStock();
+    }
+
+    function updateStock() {
+
+        const current = Number(
+            document.getElementById("current_stock").value
+        );
+
+        const received = Number(
+            document.getElementById("quantity").value
+        );
+
+        document.getElementById("new_stock").value =
+            current + received;
+    }
+
+</script>
+
+</body>
+</html>
