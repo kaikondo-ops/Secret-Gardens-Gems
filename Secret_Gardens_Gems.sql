@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 06, 2026 at 01:24 PM
+-- Generation Time: Dec 10, 2026 at 10:54 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -127,7 +127,12 @@ INSERT INTO `ORDER_ITEM` (`Order_ID`, `Product_ID`, `Quantity`, `Unit_Price`) VA
 (18, 1, 6, 6.00),
 (19, 11, 1, 78.00),
 (20, 14, 1, 65.00),
-(21, 1, 1, 6.00);
+(21, 1, 1, 6.00),
+(22, 1, 1, 6.00),
+(23, 2, 1, 6.00),
+(24, 1, 1, 6.00),
+(25, 1, 1, 6.00),
+(26, 1, 1, 6.00);
 
 -- --------------------------------------------------------
 
@@ -148,32 +153,33 @@ CREATE TABLE `PRODUCT` (
   `Last_Received_Date` date DEFAULT NULL,
   `Is_Arrangement` tinyint(1) NOT NULL DEFAULT 0,
   `Is_Active` tinyint(1) NOT NULL DEFAULT 1,
-  `Image_File` varchar(255) DEFAULT NULL
+  `Image_File` varchar(255) DEFAULT NULL,
+  `Gift_Description` varchar(150) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `PRODUCT`
 --
 
-INSERT INTO `PRODUCT` (`Product_ID`, `Product_Name`, `Category`, `List_Price`, `Unit_Cost`, `Qty_On_Hand`, `Reorder_Point`, `Reorder_Qty`, `Shelf_Life_Days`, `Last_Received_Date`, `Is_Arrangement`, `Is_Active`, `Image_File`) VALUES
-(1, 'Red Rose', 'Flower', 6.00, 2.00, 8, 20, 50, 7, '2026-11-30', 0, 1, 'red_rose.jpg'),
-(2, 'White Rose', 'Flower', 6.00, 2.00, 35, 20, 50, 7, '2026-12-03', 0, 1, 'white_rose.jpg'),
-(3, 'Purple Orchid', 'Flower', 8.00, 3.00, 40, 15, 40, 10, '2026-12-02', 0, 1, 'purple_orchid.jpg'),
-(4, 'White Lily', 'Flower', 7.00, 2.50, 6, 15, 30, 7, '2026-11-29', 0, 1, 'white_lily.jpg'),
-(5, 'Anthurium', 'Flower', 9.00, 3.50, 29, 10, 25, 14, '2026-12-01', 0, 1, 'anthurium.jpg'),
-(6, 'Plumeria', 'Flower', 4.00, 1.25, 12, 20, 50, 5, '2026-12-01', 0, 1, 'plumeria.jpg'),
-(7, 'Bird of Paradise', 'Flower', 12.00, 5.00, 20, 10, 20, 14, '2026-12-02', 0, 1, 'bird_of_paradise.jpg'),
-(8, 'Pink Carnation', 'Flower', 4.00, 1.50, 44, 15, 40, 10, '2026-12-03', 0, 1, 'pink_carnation.jpg'),
-(9, 'Orchid Lei', 'Lei', 35.00, 15.00, 4, 10, 20, 5, '2026-12-02', 0, 1, 'orchid_lei.jpg'),
-(10, 'Plumeria Lei', 'Lei', 25.00, 10.00, 18, 10, 20, 3, '2026-12-03', 0, 1, 'plumeria_lei.jpg'),
-(11, 'Tropical Bouquet', 'Arrangement', 85.00, 35.00, 10, 3, 5, 7, '2026-12-05', 1, 1, 'tropical_bouquet.jpg'),
-(12, 'Romantic Rose Bouquet', 'Arrangement', 95.00, 40.00, 5, 3, 5, 7, '2026-12-05', 1, 1, 'rose_bouquet.jpg'),
-(13, 'Luxury Orchid Arrangement', 'Arrangement', 125.00, 55.00, 4, 2, 5, 7, '2026-12-05', 1, 1, 'orchid_arrangement.jpg'),
-(14, 'Birthday Bouquet', 'Arrangement', 65.00, 25.00, 8, 3, 5, 7, '2026-12-05', 1, 1, 'birthday_bouquet.jpg'),
-(15, 'Pearl Necklace', 'Jewelry', 180.00, 80.00, 12, 3, 5, NULL, NULL, 0, 1, 'pearl_necklace.jpg'),
-(16, 'Gold Plumeria Earrings', 'Jewelry', 150.00, 65.00, 8, 3, 5, NULL, NULL, 0, 1, 'gold_earrings.jpg'),
-(17, 'Silver Hawaiian Bracelet', 'Jewelry', 95.00, 40.00, 15, 5, 10, NULL, NULL, 0, 1, 'silver_bracelet.jpg'),
-(18, 'Glass Flower Vase', 'Accessory', 25.00, 8.00, 25, 10, 20, NULL, NULL, 0, 1, 'glass_vase.jpg');
+INSERT INTO `PRODUCT` (`Product_ID`, `Product_Name`, `Category`, `List_Price`, `Unit_Cost`, `Qty_On_Hand`, `Reorder_Point`, `Reorder_Qty`, `Shelf_Life_Days`, `Last_Received_Date`, `Is_Arrangement`, `Is_Active`, `Image_File`, `Gift_Description`) VALUES
+(1, 'Red Rose', 'Flower', 6.00, 2.00, 6, 20, 50, 7, '2026-12-08', 0, 1, 'red_rose.jpg', 'Perfect for dates'),
+(2, 'White Rose', 'Flower', 6.00, 2.00, 35, 20, 50, 7, '2026-12-03', 0, 1, 'white_rose.jpg', NULL),
+(3, 'Purple Orchid', 'Flower', 8.00, 3.00, 40, 15, 40, 10, '2026-12-02', 0, 1, 'purple_orchid.jpg', NULL),
+(4, 'White Lily', 'Flower', 7.00, 2.50, 6, 15, 30, 7, '2026-11-29', 0, 1, 'white_lily.jpg', NULL),
+(5, 'Anthurium', 'Flower', 9.00, 3.50, 29, 10, 25, 14, '2026-12-08', 0, 1, 'anthurium.jpg', NULL),
+(6, 'Plumeria', 'Flower', 4.00, 1.25, 12, 20, 50, 5, '2026-12-01', 0, 1, 'plumeria.jpg', NULL),
+(7, 'Bird of Paradise', 'Flower', 12.00, 5.00, 21, 10, 20, 14, '2026-12-08', 0, 1, 'bird_of_paradise.jpg', NULL),
+(8, 'Pink Carnation', 'Flower', 4.00, 1.50, 44, 15, 40, 10, '2026-12-03', 0, 1, 'pink_carnation.jpg', NULL),
+(9, 'Orchid Lei', 'Lei', 35.00, 15.00, 4, 10, 20, 5, '2026-12-02', 0, 1, 'orchid_lei.jpg', 'Ideal for graduations and special celebrations.'),
+(10, 'Plumeria Lei', 'Lei', 25.00, 10.00, 18, 10, 20, 3, '2026-12-03', 0, 1, 'plumeria_lei.jpg', 'Perfect for birthdays'),
+(11, 'Tropical Bouquet', 'Arrangement', 85.00, 35.00, 10, 3, 5, 7, '2026-12-05', 1, 1, 'tropical_bouquet.jpg', NULL),
+(12, 'Romantic Rose Bouquet', 'Arrangement', 95.00, 40.00, 5, 3, 5, 7, '2026-12-05', 1, 1, 'rose_bouquet.jpg', 'Ideal for anniversaries'),
+(13, 'Luxury Orchid Arrangement', 'Arrangement', 125.00, 55.00, 4, 2, 5, 7, '2026-12-05', 1, 1, 'orchid_arrangement.jpg', NULL),
+(14, 'Birthday Bouquet', 'Arrangement', 65.00, 25.00, 7, 3, 5, 7, '2026-12-05', 1, 1, 'birthday_bouquet.jpg', NULL),
+(15, 'Pearl Necklace', 'Jewelry', 180.00, 80.00, 10, 3, 5, NULL, NULL, 0, 1, 'pearl_necklace.jpg', NULL),
+(16, 'Gold Plumeria Earrings', 'Jewelry', 150.00, 65.00, 8, 3, 5, NULL, NULL, 0, 1, 'gold_earrings.jpg', NULL),
+(17, 'Silver Hawaiian Bracelet', 'Jewelry', 95.00, 40.00, 15, 5, 10, NULL, NULL, 0, 1, 'silver_bracelet.jpg', NULL),
+(18, 'Glass Flower Vase', 'Accessory', 25.00, 8.00, 26, 10, 20, NULL, '2026-12-10', 0, 1, 'glass_vase.jpg', NULL);
 
 -- --------------------------------------------------------
 
@@ -227,7 +233,9 @@ INSERT INTO `PROMOTION` (`Promo_ID`, `Promo_Name`, `Promo_Type`, `Start_Date`, `
 (2, 'Royal Hawaiian Guest Special', 'Hotel Guest', '2026-12-05', '2027-01-04'),
 (3, 'Fresh Flower Clearance', 'Markdown', '2026-12-05', '2026-12-07'),
 (4, 'Local Customer Appreciation', 'Customer Appreciation', '2026-11-05', '2026-11-25'),
-(5, 'special gift', 'Email', '2026-12-06', '2026-12-20');
+(5, 'special gift', 'Email', '2026-12-06', '2026-12-20'),
+(6, 'special gift', 'Email', '2026-12-08', '2026-12-22'),
+(7, 'special gift', 'Email', '2026-12-10', '2026-12-24');
 
 -- --------------------------------------------------------
 
@@ -257,7 +265,9 @@ INSERT INTO `PROMOTION_PRODUCT` (`Promo_ID`, `Product_ID`, `Promo_Price`) VALUES
 (3, 6, 2.50),
 (4, 14, 55.00),
 (4, 17, 85.00),
-(5, 5, 8.00);
+(5, 5, 8.00),
+(6, 5, 1.00),
+(7, 5, 1.00);
 
 -- --------------------------------------------------------
 
@@ -291,7 +301,23 @@ INSERT INTO `PROMOTION_SENT` (`Promo_ID`, `Customer_ID`, `Sent_Date`) VALUES
 (4, 1, '2026-11-05 00:00:00'),
 (4, 7, '2026-11-05 00:00:00'),
 (4, 12, '2026-11-05 00:00:00'),
-(5, 5, '2026-12-06 00:00:00');
+(5, 5, '2026-12-06 00:00:00'),
+(6, 1, '2026-12-08 00:00:00'),
+(6, 3, '2026-12-08 00:00:00'),
+(6, 5, '2026-12-08 00:00:00'),
+(6, 7, '2026-12-08 00:00:00'),
+(6, 9, '2026-12-08 00:00:00'),
+(6, 11, '2026-12-08 00:00:00'),
+(6, 12, '2026-12-08 00:00:00'),
+(7, 1, '2026-12-10 00:00:00'),
+(7, 2, '2026-12-10 00:00:00'),
+(7, 3, '2026-12-10 00:00:00'),
+(7, 5, '2026-12-10 00:00:00'),
+(7, 7, '2026-12-10 00:00:00'),
+(7, 8, '2026-12-10 00:00:00'),
+(7, 9, '2026-12-10 00:00:00'),
+(7, 11, '2026-12-10 00:00:00'),
+(7, 12, '2026-12-10 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -340,7 +366,12 @@ INSERT INTO `SALES_ORDER` (`Order_ID`, `Customer_ID`, `Order_Date`, `Order_Chann
 (18, 4, '2026-12-05 19:41:58', 'Walk-in', 'Pickup', '2026-12-05 18:00:00', NULL, 'Completed', 36.00, 'Cash', NULL, NULL, '2026-12-05 19:41:58'),
 (19, 8, '2026-12-05 19:41:58', 'Concierge', 'Delivery', '2026-12-06 00:00:00', 'Hotel Room 710', 'Pending', 78.00, 'Credit Card', 'APP019', 2, NULL),
 (20, 12, '2026-12-05 19:41:58', 'Online', 'Pickup', '2026-12-07 00:00:00', NULL, 'Cancelled', 0.00, NULL, NULL, NULL, NULL),
-(21, 13, '2026-12-05 23:51:04', 'Online', 'Pickup', '2026-12-15 23:50:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL);
+(21, 13, '2026-12-05 23:51:04', 'Online', 'Pickup', '2026-12-15 23:50:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL),
+(22, 13, '2026-12-06 11:20:25', 'Online', 'Pickup', '2026-12-08 11:20:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL),
+(23, 13, '2026-12-07 12:53:01', 'Online', 'Delivery', '2026-12-10 13:52:00', '4329 Kaikoo Pl', 'Pending', 0.00, 'Card', NULL, NULL, NULL),
+(24, 13, '2026-12-07 12:54:54', 'Online', 'Pickup', '2026-12-07 13:54:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL),
+(25, 13, '2026-12-07 13:24:43', 'Online', 'Pickup', '2026-12-02 13:24:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL),
+(26, 13, '2026-12-08 21:54:41', 'Online', 'Pickup', '2026-12-09 21:54:00', NULL, 'Pending', 0.00, 'Card', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -407,23 +438,23 @@ CREATE TABLE `SUPPLIER_PRODUCT` (
 
 INSERT INTO `SUPPLIER_PRODUCT` (`Supplier_ID`, `Product_ID`, `Supplier_Price`) VALUES
 (1, 1, 2.00),
-(1, 2, 2.00),
-(1, 3, 3.20),
-(1, 4, 2.50),
-(1, 8, 1.50),
-(1, 9, 15.00),
-(2, 3, 3.00),
-(2, 5, 3.50),
-(2, 6, 1.25),
-(2, 7, 5.00),
-(2, 9, 14.00),
-(2, 10, 10.00),
 (3, 1, 2.30),
 (3, 2, 1.90),
+(1, 2, 2.00),
+(2, 3, 3.00),
+(1, 3, 3.20),
+(1, 4, 2.50),
 (3, 4, 2.75),
+(2, 5, 3.50),
 (3, 5, 3.80),
+(2, 6, 1.25),
+(2, 7, 5.00),
 (3, 7, 5.50),
+(1, 8, 1.50),
 (3, 8, 1.60),
+(2, 9, 14.00),
+(1, 9, 15.00),
+(2, 10, 10.00),
 (3, 10, 11.00),
 (4, 15, 80.00),
 (4, 16, 65.00),
@@ -517,6 +548,19 @@ CREATE TABLE `v_order_total` (
 -- --------------------------------------------------------
 
 --
+-- Stand-in structure for view `v_payment_status`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_payment_status` (
+`Order_ID` int(11)
+,`Amount_Paid` decimal(10,2)
+,`Order_Total` decimal(42,2)
+,`Payment_Status` varchar(12)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Stand-in structure for view `v_promo_results`
 -- (See below for the actual view)
 --
@@ -601,12 +645,14 @@ INSERT INTO `WASTE` (`Product_ID`, `Waste_No`, `Waste_Date`, `Qty_Wasted`, `Wast
 (1, 1, '2026-11-10', 5, 'Expired'),
 (1, 2, '2026-11-25', 3, 'Damaged'),
 (1, 3, '2026-12-03', 4, 'Expired'),
+(1, 4, '2026-12-10', 3, 'Expired'),
 (2, 1, '2026-11-15', 2, 'Damaged'),
 (3, 1, '2026-11-20', 3, 'Expired'),
 (4, 1, '2026-11-23', 6, 'Expired'),
 (4, 2, '2026-12-02', 4, 'Wilted'),
 (5, 1, '2026-11-27', 2, 'Damaged'),
 (5, 2, '2026-12-06', 1, 'Expired'),
+(5, 3, '2026-12-07', 1, 'Expired'),
 (6, 1, '2026-11-28', 8, 'Expired'),
 (6, 2, '2026-12-04', 5, 'Wilted'),
 (8, 1, '2026-11-30', 3, 'Damaged'),
@@ -614,7 +660,9 @@ INSERT INTO `WASTE` (`Product_ID`, `Waste_No`, `Waste_Date`, `Qty_Wasted`, `Wast
 (9, 1, '2026-12-01', 2, 'Expired'),
 (10, 1, '2026-12-03', 3, 'Expired'),
 (11, 1, '2026-12-05', 1, 'Unsold'),
-(12, 1, '2026-12-05', 1, 'Damaged');
+(12, 1, '2026-12-05', 1, 'Damaged'),
+(14, 1, '2026-12-10', 1, 'Expired'),
+(15, 1, '2026-12-06', 2, 'Damaged');
 
 -- --------------------------------------------------------
 
@@ -669,6 +717,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `v_order_total`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `secret_gardens_gems`.`v_order_total`  AS SELECT `secret_gardens_gems`.`order_item`.`Order_ID` AS `Order_ID`, sum(`secret_gardens_gems`.`order_item`.`Quantity` * `secret_gardens_gems`.`order_item`.`Unit_Price`) AS `Order_Total` FROM `secret_gardens_gems`.`order_item` GROUP BY `secret_gardens_gems`.`order_item`.`Order_ID` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_payment_status`
+--
+DROP TABLE IF EXISTS `v_payment_status`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `secret_gardens_gems`.`v_payment_status`  AS SELECT `secret_gardens_gems`.`sales_order`.`Order_ID` AS `Order_ID`, `secret_gardens_gems`.`sales_order`.`Amount_Paid` AS `Amount_Paid`, `v_order_total`.`Order_Total` AS `Order_Total`, CASE WHEN `secret_gardens_gems`.`sales_order`.`Amount_Paid` >= `v_order_total`.`Order_Total` THEN 'Paid in Full' ELSE 'Outstanding' END AS `Payment_Status` FROM (`secret_gardens_gems`.`sales_order` join `secret_gardens_gems`.`v_order_total` on(`secret_gardens_gems`.`sales_order`.`Order_ID` = `v_order_total`.`Order_ID`)) ;
 
 -- --------------------------------------------------------
 
@@ -768,7 +825,9 @@ ALTER TABLE `PROMOTION_SENT`
 ALTER TABLE `SALES_ORDER`
   ADD PRIMARY KEY (`Order_ID`),
   ADD KEY `Customer_ID` (`Customer_ID`),
-  ADD KEY `Promo_ID` (`Promo_ID`);
+  ADD KEY `Promo_ID` (`Promo_ID`),
+  ADD KEY `idx_due_date` (`Due_DateTime`),
+  ADD KEY `idx_order_date` (`Order_Date`);
 
 --
 -- Indexes for table `STAFF`
@@ -788,13 +847,14 @@ ALTER TABLE `SUPPLIER`
 --
 ALTER TABLE `SUPPLIER_PRODUCT`
   ADD PRIMARY KEY (`Supplier_ID`,`Product_ID`),
-  ADD KEY `Product_ID` (`Product_ID`);
+  ADD KEY `idx_product_supplier_price` (`Product_ID`,`Supplier_Price`);
 
 --
 -- Indexes for table `WASTE`
 --
 ALTER TABLE `WASTE`
-  ADD PRIMARY KEY (`Product_ID`,`Waste_No`);
+  ADD PRIMARY KEY (`Product_ID`,`Waste_No`),
+  ADD KEY `idx_waste_date` (`Waste_Date`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -816,13 +876,13 @@ ALTER TABLE `PRODUCT`
 -- AUTO_INCREMENT for table `PROMOTION`
 --
 ALTER TABLE `PROMOTION`
-  MODIFY `Promo_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `Promo_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `SALES_ORDER`
 --
 ALTER TABLE `SALES_ORDER`
-  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `STAFF`

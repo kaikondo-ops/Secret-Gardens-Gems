@@ -443,6 +443,7 @@
                             <th>Items</th>
                             <th>Fulfillment</th>
                             <th>Status</th>
+                            <th>Payment Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -507,9 +508,21 @@
 
                                 {% endif %}
 
-                            </td>
-
-                            <td>
+<td>
+    {% if order.Payment_Status == 'Paid in Full' %}
+        <span class="status status-paid">
+            Paid in Full
+        </span>
+    {% elif order.Payment_Status == 'Outstanding' %}
+        <span class="status status-open">
+            Outstanding
+        </span>
+    {% else %}
+        <span class="status status-open">
+            Unknown
+        </span>
+    {% endif %}
+</td>
 
                                 {% if order.Order_Status == 'Ready' %}
 
@@ -542,9 +555,9 @@
                         {% else %}
 
                         <tr>
-                            <td colspan="7" class="empty">
-                                No orders are due today.
-                            </td>
+                            <td colspan="8" class="empty">
+                            No orders are due today.
+                        </td>
                         </tr>
 
                         {% endfor %}
